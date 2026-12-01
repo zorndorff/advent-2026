@@ -1,11 +1,7 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-
-*/
 package cmd
 
 import (
-	"fmt"
+	"log/slog"
 
 	"github.com/spf13/cobra"
 )
@@ -13,21 +9,23 @@ import (
 // day1Cmd represents the day1 command
 var day1Cmd = &cobra.Command{
 	Use:   "day1",
-	Short: "A brief description of your command",
-	Long: `A longer description that spans multiple lines and likely contains examples
-and usage of using your command. For example:
+	Short: "Run the day 1 solver",
+	Long:  `Run the day 1 advent of code solver.`,
+	Run:   RunDay1Cmd,
+}
 
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
-	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("day1 called")
-	},
+func RunDay1Cmd(cmd *cobra.Command, args []string) {
+	data, err := cmd.Flags().GetString("data")
+	if err != nil {
+		slog.Error("error", "err", err)
+		cobra.CheckErr(err)
+	}
+
+	slog.Info("CALLED", "data", data)
 }
 
 func init() {
 	rootCmd.AddCommand(day1Cmd)
-
 	// Here you will define your flags and configuration settings.
 
 	// Cobra supports Persistent Flags which will work for this command
